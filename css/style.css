@@ -411,10 +411,163 @@ body {
 }
 
 /* FOOTER */
-#footer {
-    background: #f1f8fa;
-    color: #000000;
+
+/* ==============================
+   FOOTER SECTION
+================================= */
+
+.main-footer {
+    width: 100%;
+    background: #071522;
+    color: #ffffff;
+    padding: 60px 0 20px;
 }
+
+
+/* FOOTER BOX */
+
+.footer-box {
+    margin-bottom: 30px;
+}
+
+
+/* FOOTER HEADINGS */
+
+.footer-box h3 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.footer-box h4 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+
+/* FOOTER PARAGRAPH */
+
+.footer-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #c5d0da;
+    max-width: 350px;
+}
+
+
+/* FOOTER LINKS */
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links li a {
+    color: #c5d0da;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+
+/* LINK HOVER */
+
+.footer-links li a:hover {
+    color: #65c7ff;
+    padding-left: 5px;
+}
+
+
+/* ==============================
+   FOOTER BOTTOM
+================================= */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #c5d0da;
+    font-size: 13px;
+    margin: 0;
+}
+
+.footer-bottom a {
+    color: #65c7ff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.footer-bottom a:hover {
+    color: #ffffff;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 991px) {
+
+    .main-footer {
+        padding: 45px 0 20px;
+    }
+
+    .footer-box {
+        margin-bottom: 25px;
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 576px) {
+
+    .main-footer {
+        padding: 35px 15px 20px;
+    }
+
+    .footer-box h3 {
+        font-size: 21px;
+    }
+
+    .footer-box h4 {
+        font-size: 17px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-bottom p {
+        line-height: 1.7;
+    }
+
+}
+ b
 
 /* RESPONSIVE */
 @media (max-width: 600px) {
