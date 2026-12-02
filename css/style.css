@@ -43,7 +43,7 @@ body {
     width: 100%;
     min-height: 100px;
 
-    background: rgba(255, 255, 255, 0.01);
+    background: rgba(255, 255, 255, 0.39);
 
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 25px;
@@ -54,8 +54,8 @@ body {
 
     padding: 20px;
 
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 
@@ -374,12 +374,142 @@ body {
     color: #000000;
 }
 
-/* RECORDS */
-#records {
-    background: #f3faf7;
-    color: #000000;
+/* RECORDS SECTION */
+
+.records-section {
+    background-color: #071522;
+    min-height: 480px;
+    padding: 90px 7%;
+    color: white;
 }
 
+.records-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 65px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* LEFT SIDE */
+
+.section-label {
+    color: #5599b8;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.records-left h1 {
+    font-size: 48px;
+    line-height: 1.08;
+    margin-top: 40px;
+    margin-bottom: 22px;
+}
+
+.heading-dark {
+    display: block;
+    color: #102b40;
+}
+
+.heading-blue {
+    display: block;
+    color: #39a9d0;
+}
+
+.records-left p {
+    color: #718493;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+
+/* RIGHT SIDE */
+
+.records-right {
+    width: 100%;
+}
+
+.record-item {
+    border-top: 1px solid #294153;
+    padding-top: 20px;
+}
+
+.record-item h2 {
+    color: #102b40;
+    font-size: 46px;
+    margin: 0 0 12px;
+    font-weight: bold;
+}
+
+.record-item h2 span {
+    color: #39a9d0;
+    font-size: 20px;
+}
+
+.record-item p {
+    color: #e5edf2;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.record-item small {
+    color: #637989;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* BOTTOM TWO RECORDS */
+
+.records-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 22px;
+}
+
+.records-grid .record-item {
+    padding-top: 20px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .records-section {
+        padding: 60px 6%;
+    }
+
+    .records-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .records-left h1 {
+        font-size: 38px;
+    }
+
+    .records-grid {
+        gap: 20px;
+    }
+
+    .record-item h2 {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .records-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
 /* CLUBS */
 #clubs {
     background: #ffffff;
