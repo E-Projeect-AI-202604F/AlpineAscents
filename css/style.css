@@ -1,3 +1,4 @@
+
 /* ==============================
    GENERAL SETTINGS
 ================================= */
@@ -9,17 +10,18 @@
 }
 
 /* HTML */
+
 html {
     scroll-behavior: smooth;
 }
 
 /* BODY */
+
 body {
     font-family: Arial, sans-serif;
     background: #ffffff;
     color: #000000;
 }
-
 
 /* ==============================
    NAVBAR SECTION
@@ -34,7 +36,6 @@ body {
     z-index: 1000;
 }
 
-
 /* ==============================
    NAVBAR HEADER
 ================================= */
@@ -42,28 +43,19 @@ body {
 .navbar-header {
     width: 100%;
     min-height: 100px;
-
     background: rgba(255, 255, 255, 0.39);
-
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 25px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 20px;
-
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
-
     transition: 0.3s ease;
-
     position: relative;
 }
-
 
 /* LOGO */
 
@@ -99,66 +91,55 @@ body {
     gap: 18px;
 }
 
-/* Navigation Links */
+/* NAVIGATION LINKS */
 
 .site-nav .nav-link {
     text-decoration: none;
     color: #000000;
-
     font-size: 13px;
-
     padding: 5px 0 !important;
-
     transition: 0.3s ease;
-
     position: relative;
-
     white-space: nowrap;
 }
 
-/* Hover Color */
+/* HOVER COLOR */
 
 .site-nav .nav-link:hover {
     color: #65c7ff;
 }
 
-/* Underline */
+/* UNDERLINE */
 
 .site-nav .nav-link::after {
     content: "";
-
     position: absolute;
-
     width: 0;
     height: 2px;
-
     background: #65c7ff;
-
     left: 0;
     bottom: 0;
-
     transition: 0.3s ease;
 }
 
-/* Hover Underline */
+/* HOVER UNDERLINE */
 
 .site-nav .nav-link:hover::after {
     width: 100%;
 }
 
-/* Active Link Color */
+/* ACTIVE LINK COLOR */
 
 .site-nav .nav-link.active {
     color: #65c7ff !important;
 }
 
-/* Active Link Underline */
+/* ACTIVE LINK UNDERLINE */
 
 .site-nav .nav-link.active::after {
     width: 100%;
     background: #65c7ff;
 }
-
 
 /* ==============================
    HAMBURGER BUTTON
@@ -174,7 +155,6 @@ body {
     box-shadow: none;
 }
 
-
 /* ==============================
    VISITOR COUNTER
 ================================= */
@@ -183,17 +163,14 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-
     font-size: 13px;
     white-space: nowrap;
-
     flex-shrink: 0;
 }
 
 .visitor-counter p {
     margin: 0;
 }
-
 
 /* ==============================
    COMMON SECTION SETTINGS
@@ -214,67 +191,54 @@ body {
 #footer {
     min-height: 350px;
     width: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-bottom: 1px solid #eeeeee;
-
     scroll-margin-top: 123px;
-
     color: #000000;
 }
 
-
 /* ==============================
    TABLET AND MOBILE
-   Below 1200px
+   BELOW 1200px
 ================================= */
 
 @media (max-width: 1199px) {
 
-    /* Header Layout */
+    /* HEADER LAYOUT */
 
     .navbar-header {
         min-height: 75px;
         padding: 15px 20px;
     }
 
-    /* Navigation Position */
+    /* NAVIGATION POSITION */
 
     .site-nav {
         flex: 0 0 auto;
         margin-left: auto;
     }
 
-    /* Dropdown Menu */
+    /* DROPDOWN MENU */
 
     .site-nav .navbar-collapse {
         position: absolute;
-
         top: calc(100% + 10px);
         right: 0;
-
         width: min(350px, calc(100vw - 40px));
-
         background: rgba(255, 255, 255, 0.97);
-
         border: 1px solid rgba(0, 0, 0, 0.08);
         border-radius: 18px;
-
         padding: 15px;
-
         box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-
         max-height: 70vh;
         overflow-y: auto;
     }
 
-    /* Vertical Navigation */
+    /* VERTICAL NAVIGATION */
 
     .site-nav .navbar-nav {
         flex-direction: column;
@@ -282,7 +246,7 @@ body {
         gap: 5px;
     }
 
-    /* Mobile Links */
+    /* MOBILE LINKS */
 
     .site-nav .nav-link {
         display: block;
@@ -290,25 +254,23 @@ body {
         font-size: 14px;
     }
 
-    /* Underline Position */
+    /* UNDERLINE POSITION */
 
     .site-nav .nav-link::after {
         left: 12px;
         bottom: 5px;
     }
 
-    /* Visitor Counter Hidden */
+    /* VISITOR COUNTER HIDDEN */
 
     .visitor-counter {
         display: none;
     }
-
 }
-
 
 /* ==============================
    SMALL MOBILE
-   Below 576px
+   BELOW 576px
 ================================= */
 
 @media (max-width: 575px) {

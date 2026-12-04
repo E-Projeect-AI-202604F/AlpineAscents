@@ -1,7 +1,7 @@
 
- // ==============================
- // WEBSITE SECTIONS
- // ==============================
+// ==============================
+// WEBSITE SECTIONS
+// ==============================
 
 const sections = [
     "navbar",
@@ -20,7 +20,6 @@ const sections = [
     "footer"
 ];
 
-
 // ==============================
 // REFRESH: SCROLL TO TOP
 // ==============================
@@ -32,30 +31,21 @@ if (navigation && navigation.type === "reload") {
     window.scrollTo(0, 0);
 }
 
-
 // ==============================
 // LOAD WEBSITE SECTIONS
 // ==============================
 
 Promise.all(
-
     sections.map(section => {
-
         return fetch(`sections/${section}.html`)
-
             .then(response => {
-
                 if (!response.ok) {
                     throw new Error(`Could not load ${section}.html`);
                 }
 
                 return response.text();
-
             })
-
             .then(data => {
-
-                // Find section container
                 const sectionContainer = document.getElementById(section);
 
                 if (!sectionContainer) {
@@ -63,28 +53,19 @@ Promise.all(
                     return;
                 }
 
-                // Insert HTML
                 sectionContainer.innerHTML = data;
-
             })
-
             .catch(error => {
-
                 console.error(`Error loading ${section}:`, error);
-
             });
-
     })
-
 ).then(() => {
-
 
     // ==============================
     // CLUBS LOCATION MAP
     // ==============================
 
     initClubsMap();
-
 
     // ==============================
     // NAVBAR FUNCTIONALITY
@@ -96,52 +77,15 @@ Promise.all(
 
     const navbarMenu = document.getElementById("mainNavbar");
 
+    const navbar = document.querySelector("#navbar .navbar-header");
 
     // ==============================
-    // NAVBAR CLICK FUNCTIONALITY
-    // ==============================
-
-    navLinks.forEach(link => {
-
-        link.addEventListener("click", function () {
-
-            navLinks.forEach(item => {
-                item.classList.remove("active");
-            });
-
-            this.classList.add("active");
-
-
-            // Close mobile menu
-            if (window.innerWidth < 1400 && navbarMenu && window.bootstrap) {
-
-                const bsCollapse =
-                    window.bootstrap.Collapse.getOrCreateInstance(navbarMenu);
-
-                bsCollapse.hide();
-
-            }
-
-        });
-
-    });
-
-
-    // ==============================
-    // SCROLL SPY FUNCTIONALITY
+    // CONTENT SECTIONS
     // ==============================
 
     const contentSections = Array.from(navLinks)
-
         .map(link => {
-
-            const href = link.getAttribute("href");
-
-            if (!href || !href.includes("#")) {
-                return null;
-            }
-
-            const sectionId = href.split("#").pop();
+            const sectionId = link.getAttribute("href").substring(1);
 
             const sectionElement = document.getElementById(sectionId);
 
@@ -153,24 +97,58 @@ Promise.all(
                 link: link,
                 section: sectionElement
             };
-
         })
-
         .filter(item => item !== null);
 
+    // ==============================
+    // SET ACTIVE LINK
+    // ==============================
 
-    // Find current section while scrolling
+    function setActiveLink(activeLink) {
+
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+        });
+
+        if (activeLink) {
+            activeLink.classList.add("active");
+        }
+    }
+
+    // ==============================
+    // NAVBAR CLICK FUNCTIONALITY
+    // ==============================
+
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            setActiveLink(this);
+
+            // Close mobile menu
+            if (window.innerWidth < 1400 && navbarMenu && window.bootstrap) {
+
+                const bsCollapse =
+                    window.bootstrap.Collapse.getOrCreateInstance(navbarMenu);
+
+                bsCollapse.hide();
+            }
+
+        });
+
+    });
+
+    // ==============================
+    // SCROLL SPY FUNCTIONALITY
+    // ==============================
+
     function updateActiveLink() {
-
-        const navbar = document.querySelector("#navbar .navbar");
 
         const navbarHeight = navbar ? navbar.offsetHeight : 0;
 
-        const scrollPosition =
-            window.scrollY + navbarHeight + 30;
+        const scrollPosition = window.scrollY + navbarHeight + 30;
 
         let currentSection = contentSections[0];
-
 
         contentSections.forEach(item => {
 
@@ -183,34 +161,31 @@ Promise.all(
 
         });
 
-
-        // Remove active class from all links
-        navLinks.forEach(link => {
-            link.classList.remove("active");
-        });
-
-
-        // Add active class to current section link
         if (currentSection) {
-            currentSection.link.classList.add("active");
+            setActiveLink(currentSection.link);
         }
 
     }
 
+    // ==============================
+    // SCROLL EVENT
+    // ==============================
 
-    // Run when scrolling
     window.addEventListener("scroll", updateActiveLink, {
         passive: true
     });
 
+    // ==============================
+    // RESIZE EVENT
+    // ==============================
 
-    // Run when screen size changes
     window.addEventListener("resize", updateActiveLink);
 
+    // ==============================
+    // INITIAL ACTIVE LINK
+    // ==============================
 
-    // Initial active link
     updateActiveLink();
-
 
     // ==============================
     // REFRESH POSITION FIX
@@ -220,7 +195,7 @@ Promise.all(
 
         window.scrollTo(0, 0);
 
-        updateActiveLink();
+        setActiveLink(navLinks[0]);
 
     }
 
