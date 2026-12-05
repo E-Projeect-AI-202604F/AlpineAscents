@@ -1,4 +1,119 @@
 
-<section class="story-section" id="stories">
-    <h2>STORIES</h2>
+<section class="stories-section stories-section">
+
+    <!-- STORIES INTRO -->
+    <div class="stories-container">
+
+        <div class="stories-eyebrow">
+            09 / <span>STORIES FROM THE RIDGE</span>
+        </div>
+
+        <div class="stories-heading">
+            <h1>
+                Every summit has
+                <span>a story to tell.</span>
+            </h1>
+        </div>
+
+        <!-- STORY CARDS -->
+        <div class="stories-grid">
+
+            <!-- STORY 1 -->
+            <article class="story-card">
+
+                <button class="story-open-btn" data-story="patience"
+                    aria-label="Read The patience of the high mountains">
+
+                    <div class="story-image">
+                        <img src="assets/images/story-night-mountains.jpg"
+                             alt="Snow-covered mountains beneath a starry night sky">
+                    </div>
+
+                    <div class="story-content">
+
+                        <span class="story-category">
+                            HIMALAYAS / EXPEDITION
+                        </span>
+
+                        <h2>The patience of the high mountains</h2>
+
+                        <p>
+                            A sample editorial story about preparation,
+                            teamwork, acclimatization and knowing when
+                            conditions are right.
+                        </p>
+
+                        <span class="story-read-more">
+                            READ FULL STORY ↗
+                        </span>
+
+                    </div>
+
+                </button>
+
+            </article>
+
+
+            <!-- STORY 2 -->
+            <article class="story-card">
+
+                <button class="story-open-btn" data-story="team"
+                    aria-label="Read One rope, one team">
+
+                    <div class="story-image">
+                        <img src="assets/images/story-mountain-team.jpg"
+                             alt="Mountain range reflected in a peaceful lake">
+                    </div>
+
+                    <div class="story-content">
+
+                        <span class="story-category">
+                            ALPS / TEAMWORK
+                        </span>
+
+                        <h2>One rope, one team</h2>
+
+                        <p>
+                            A sample camp story highlighting shared
+                            responsibility, communication and learning
+                            from experienced guides.
+                        </p>
+
+                        <span class="story-read-more">
+                            READ FULL STORY ↗
+                        </span>
+
+                    </div>
+
+                </button>
+
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- FULL STORY MODAL -->
+    <div class="story-modal" id="storyModal" hidden>
+
+        <div class="story-modal-content">
+
+            <button class="story-close" id="storyClose"
+                    aria-label="Close story">
+                &times;
+            </button>
+
+            <span class="modal-category" id="modalCategory"></span>
+
+            <h2 id="modalTitle"></h2>
+
+            <div id="modalImage"></div>
+
+            <div class="modal-story-text" id="modalText"></div>
+
+        </div>
+
+    </div>
+
 </section>

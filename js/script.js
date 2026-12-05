@@ -339,6 +339,135 @@ function initClubsMap() {
 // ==============================
 
 
+
+/* ==============================
+   STORIES MODAL
+================================ */
+
+const storyData = {
+
+    patience: {
+        category: "HIMALAYAS / EXPEDITION",
+        title: "The patience of the high mountains",
+        image: "assets/images/story-night-mountains.jpg",
+
+        paragraphs: [
+            "The mountains teach us a lesson that cannot be learned in a classroom: patience. Every expedition begins with preparation, determination and respect for nature.",
+
+            "As climbers move higher, the environment becomes more demanding. The air gets thinner, temperatures drop and every step requires careful attention.",
+
+            "Acclimatization is an important part of the journey. Taking time to adjust, listening to experienced guides and understanding the weather can make a major difference.",
+
+            "Sometimes the strongest decision is not to continue. Knowing when to wait or turn back is also a sign of a true mountaineer.",
+
+            "The summit is not always the greatest achievement. Returning safely, learning from the journey and respecting the mountain are what make an expedition meaningful."
+        ]
+    },
+
+    team: {
+        category: "ALPS / TEAMWORK",
+        title: "One rope, one team",
+        image: "assets/images/story-mountain-team.jpg",
+
+        paragraphs: [
+            "In the mountains, no climber succeeds alone. Every member of an expedition plays an important role in keeping the team safe and moving forward.",
+
+            "A rope is more than a piece of climbing equipment. It represents trust, responsibility and the connection between people who depend on each other.",
+
+            "Communication is essential. Climbers must share information, understand instructions and pay attention to the conditions around them.",
+
+            "Experienced guides help teams make informed decisions. Their knowledge and leadership can help climbers face difficult situations with confidence.",
+
+            "At the end of the journey, the greatest achievement is not reaching the summit alone. It is reaching it together and bringing everyone home safely."
+        ]
+    }
+
+};
+
+
+/* OPEN STORY */
+
+document.addEventListener("click", function (event) {
+
+    const storyButton = event.target.closest(".story-open-btn");
+
+    if (storyButton) {
+
+        const story = storyData[storyButton.dataset.story];
+
+        if (!story) return;
+
+        const modal = document.getElementById("storyModal");
+
+        if (!modal) return;
+
+        document.getElementById("modalCategory").textContent =
+            story.category;
+
+        document.getElementById("modalTitle").textContent =
+            story.title;
+
+        document.getElementById("modalImage").innerHTML =
+            `<img class="modal-story-image"
+            src="${story.image}" alt="${story.title}">`;
+
+        document.getElementById("modalText").innerHTML =
+            story.paragraphs.map(paragraph =>
+                `<p>${paragraph}</p>`
+            ).join("");
+
+        modal.hidden = false;
+
+        document.body.style.overflow = "hidden";
+    }
+
+});
+
+
+/* CLOSE STORY */
+
+document.addEventListener("click", function (event) {
+
+    const modal = document.getElementById("storyModal");
+
+    if (!modal) return;
+
+    if (
+        event.target.id === "storyClose" ||
+        event.target.id === "storyModal"
+    ) {
+
+        modal.hidden = true;
+
+        document.body.style.overflow = "";
+
+    }
+
+});
+
+
+/* CLOSE WITH ESCAPE KEY */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        const modal = document.getElementById("storyModal");
+
+        if (modal && !modal.hidden) {
+
+            modal.hidden = true;
+
+            document.body.style.overflow = "";
+
+        }
+
+    }
+
+});
+
+
+
 // ==============================
 // GALLERY SECTION FUNCTIONALITY
 // ==============================
