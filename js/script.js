@@ -29,7 +29,10 @@ const navigation = performance.getEntriesByType("navigation")[0];
 
 if (navigation && navigation.type === "reload") {
     history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+
+    if (!window.location.hash) {
+        window.scrollTo(0, 0);
+    }
 }
 
 
@@ -41,7 +44,9 @@ Promise.all(
 
     sections.map(section => {
 
-        return fetch(`sections/${section}.html`)
+        return fetch(`sections/${section}.html?v=20261205-hazards`, {
+            cache: "no-store"
+        })
 
             .then(response => {
 
@@ -78,6 +83,18 @@ Promise.all(
 
 ).then(() => {
 
+    if (window.location.hash) {
+        const targetSection = document.getElementById(
+            window.location.hash.slice(1)
+        );
+
+        if (targetSection) {
+            targetSection.scrollIntoView({
+                behavior: "instant",
+                block: "start"
+            });
+        }
+    }
 
     // ==============================
     // CLUBS LOCATION MAP
@@ -216,7 +233,7 @@ Promise.all(
     // REFRESH POSITION FIX
     // ==============================
 
-    if (navigation && navigation.type === "reload") {
+    if (navigation && navigation.type === "reload" && !window.location.hash) {
 
         window.scrollTo(0, 0);
 
