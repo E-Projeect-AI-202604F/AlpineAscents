@@ -1692,10 +1692,215 @@ body {
 }
 
 /* LATEST DEVELOPMENTS */
+
+/* LATEST SECTION */
+
 #latest {
-    background: #f3faf7;
-    color: #000000;
+    width: 100%;
+    background-color: #f0f4fa;
+    padding: 130px 0 60px;
 }
+
+#latest .latest-container {
+    width: 85%;
+    max-width: 1148px;
+    margin: 0 auto;
+}
+
+
+/* TOP AREA */
+
+#latest .latest-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 65px;
+}
+
+#latest .latest-title {
+    width: 55%;
+}
+
+#latest .latest-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #3192ad;
+    margin-bottom: 65px;
+}
+
+#latest .latest-label span {
+    margin: 0 5px;
+}
+
+#latest .latest-title h2 {
+    font-size: 68px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -3px;
+    color: #172b38;
+    margin: 0;
+}
+
+#latest .latest-title h2 span {
+    display: block;
+    color: #3194b3;
+}
+
+#latest .latest-text {
+    width: 360px;
+    font-size: 14px;
+    line-height: 27px;
+    color: #73808a;
+    margin-bottom: 5px;
+}
+
+
+/* CARDS */
+
+#latest .latest-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+#latest .latest-card {
+    min-height: 303px;
+    background-color: #ffffff;
+    border: 1px solid #dce1e5;
+    padding: 29px 28px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#latest .latest-category {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #3192ad;
+    margin: 0 0 20px;
+}
+
+#latest .latest-card h3 {
+    font-size: 20px;
+    line-height: 27px;
+    font-weight: 600;
+    color: #1c303d;
+    margin: 0 0 23px;
+}
+
+#latest .latest-description {
+    font-size: 13px;
+    line-height: 22px;
+    color: #7a858d;
+    margin: 0 0 25px;
+}
+
+#latest .latest-card a {
+    font-size: 11px;
+    color: #3192ad;
+    text-decoration: none;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+#latest .latest-card a:hover {
+    color: #172b38;
+}
+
+
+/* BOTTOM NOTE */
+
+#latest .latest-note {
+    font-size: 10px;
+    color: #89949c;
+    margin-top: 19px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 991px) {
+
+    #latest {
+        padding: 100px 0 50px;
+    }
+
+    #latest .latest-container {
+        width: 90%;
+    }
+
+    #latest .latest-top {
+        gap: 30px;
+    }
+
+    #latest .latest-title h2 {
+        font-size: 52px;
+    }
+
+    #latest .latest-text {
+        width: 42%;
+    }
+
+    #latest .latest-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #latest {
+        padding: 75px 0 40px;
+    }
+
+    #latest .latest-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    #latest .latest-title {
+        width: 100%;
+    }
+
+    #latest .latest-label {
+        margin-bottom: 35px;
+    }
+
+    #latest .latest-title h2 {
+        font-size: 43px;
+        line-height: 1.15;
+        letter-spacing: -2px;
+    }
+
+    #latest .latest-text {
+        width: 100%;
+        font-size: 13px;
+        line-height: 24px;
+    }
+
+    #latest .latest-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #latest .latest-card {
+        min-height: 280px;
+        padding: 26px 23px;
+    }
+
+    #latest .latest-note {
+        line-height: 17px;
+    }
+
+}
+
 
 /* GUIDELINES */
 #guidelines {
