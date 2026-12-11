@@ -1,7 +1,7 @@
 
- // ==============================
- // WEBSITE SECTIONS
- // ==============================
+// ==============================
+// WEBSITE SECTIONS
+// ==============================
 
 const sections = [
     "navbar",
@@ -20,7 +20,6 @@ const sections = [
     "footer"
 ];
 
-
 // ==============================
 // REFRESH: SCROLL TO TOP
 // ==============================
@@ -35,32 +34,23 @@ if (navigation && navigation.type === "reload") {
     }
 }
 
-
 // ==============================
 // LOAD WEBSITE SECTIONS
 // ==============================
 
 Promise.all(
-
     sections.map(section => {
-
-        return fetch(`sections/${section}.html?v=20261205-hazards`, {
+        return fetch(`sections/${section}.html?v=20261211-techniques`, {
             cache: "no-store"
         })
-
             .then(response => {
-
                 if (!response.ok) {
                     throw new Error(`Could not load ${section}.html`);
                 }
 
                 return response.text();
-
             })
-
             .then(data => {
-
-                // Find section container
                 const sectionContainer = document.getElementById(section);
 
                 if (!sectionContainer) {
@@ -68,19 +58,12 @@ Promise.all(
                     return;
                 }
 
-                // Insert HTML
                 sectionContainer.innerHTML = data;
-
             })
-
             .catch(error => {
-
                 console.error(`Error loading ${section}:`, error);
-
             });
-
     })
-
 ).then(() => {
 
     if (window.location.hash) {
@@ -102,7 +85,6 @@ Promise.all(
 
     initClubsMap();
 
-
     // ==============================
     // NAVBAR FUNCTIONALITY
     // ==============================
@@ -113,52 +95,15 @@ Promise.all(
 
     const navbarMenu = document.getElementById("mainNavbar");
 
+    const navbar = document.querySelector("#navbar .navbar-header");
 
     // ==============================
-    // NAVBAR CLICK FUNCTIONALITY
-    // ==============================
-
-    navLinks.forEach(link => {
-
-        link.addEventListener("click", function () {
-
-            navLinks.forEach(item => {
-                item.classList.remove("active");
-            });
-
-            this.classList.add("active");
-
-
-            // Close mobile menu
-            if (window.innerWidth < 1400 && navbarMenu && window.bootstrap) {
-
-                const bsCollapse =
-                    window.bootstrap.Collapse.getOrCreateInstance(navbarMenu);
-
-                bsCollapse.hide();
-
-            }
-
-        });
-
-    });
-
-
-    // ==============================
-    // SCROLL SPY FUNCTIONALITY
+    // CONTENT SECTIONS
     // ==============================
 
     const contentSections = Array.from(navLinks)
-
         .map(link => {
-
-            const href = link.getAttribute("href");
-
-            if (!href || !href.includes("#")) {
-                return null;
-            }
-
-            const sectionId = href.split("#").pop();
+            const sectionId = link.getAttribute("href").substring(1);
 
             const sectionElement = document.getElementById(sectionId);
 
@@ -170,24 +115,58 @@ Promise.all(
                 link: link,
                 section: sectionElement
             };
-
         })
-
         .filter(item => item !== null);
 
+    // ==============================
+    // SET ACTIVE LINK
+    // ==============================
 
-    // Find current section while scrolling
+    function setActiveLink(activeLink) {
+
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+        });
+
+        if (activeLink) {
+            activeLink.classList.add("active");
+        }
+    }
+
+    // ==============================
+    // NAVBAR CLICK FUNCTIONALITY
+    // ==============================
+
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            setActiveLink(this);
+
+            // Close mobile menu
+            if (window.innerWidth < 1400 && navbarMenu && window.bootstrap) {
+
+                const bsCollapse =
+                    window.bootstrap.Collapse.getOrCreateInstance(navbarMenu);
+
+                bsCollapse.hide();
+            }
+
+        });
+
+    });
+
+    // ==============================
+    // SCROLL SPY FUNCTIONALITY
+    // ==============================
+
     function updateActiveLink() {
-
-        const navbar = document.querySelector("#navbar .navbar");
 
         const navbarHeight = navbar ? navbar.offsetHeight : 0;
 
-        const scrollPosition =
-            window.scrollY + navbarHeight + 30;
+        const scrollPosition = window.scrollY + navbarHeight + 30;
 
         let currentSection = contentSections[0];
-
 
         contentSections.forEach(item => {
 
@@ -200,34 +179,31 @@ Promise.all(
 
         });
 
-
-        // Remove active class from all links
-        navLinks.forEach(link => {
-            link.classList.remove("active");
-        });
-
-
-        // Add active class to current section link
         if (currentSection) {
-            currentSection.link.classList.add("active");
+            setActiveLink(currentSection.link);
         }
 
     }
 
+    // ==============================
+    // SCROLL EVENT
+    // ==============================
 
-    // Run when scrolling
     window.addEventListener("scroll", updateActiveLink, {
         passive: true
     });
 
+    // ==============================
+    // RESIZE EVENT
+    // ==============================
 
-    // Run when screen size changes
     window.addEventListener("resize", updateActiveLink);
 
+    // ==============================
+    // INITIAL ACTIVE LINK
+    // ==============================
 
-    // Initial active link
     updateActiveLink();
-
 
     // ==============================
     // REFRESH POSITION FIX
@@ -237,7 +213,7 @@ Promise.all(
 
         window.scrollTo(0, 0);
 
-        updateActiveLink();
+        setActiveLink(navLinks[0]);
 
     }
 
@@ -379,6 +355,135 @@ function initClubsMap() {
 // ==============================
 // SUCCESS STORIES FUNCTIONALITY
 // ==============================
+
+
+
+/* ==============================
+   STORIES MODAL
+================================ */
+
+const storyData = {
+
+    patience: {
+        category: "HIMALAYAS / EXPEDITION",
+        title: "The patience of the high mountains",
+        image: "assets/images/story-night-mountains.jpg",
+
+        paragraphs: [
+            "The mountains teach us a lesson that cannot be learned in a classroom: patience. Every expedition begins with preparation, determination and respect for nature.",
+
+            "As climbers move higher, the environment becomes more demanding. The air gets thinner, temperatures drop and every step requires careful attention.",
+
+            "Acclimatization is an important part of the journey. Taking time to adjust, listening to experienced guides and understanding the weather can make a major difference.",
+
+            "Sometimes the strongest decision is not to continue. Knowing when to wait or turn back is also a sign of a true mountaineer.",
+
+            "The summit is not always the greatest achievement. Returning safely, learning from the journey and respecting the mountain are what make an expedition meaningful."
+        ]
+    },
+
+    team: {
+        category: "ALPS / TEAMWORK",
+        title: "One rope, one team",
+        image: "assets/images/story-mountain-team.jpg",
+
+        paragraphs: [
+            "In the mountains, no climber succeeds alone. Every member of an expedition plays an important role in keeping the team safe and moving forward.",
+
+            "A rope is more than a piece of climbing equipment. It represents trust, responsibility and the connection between people who depend on each other.",
+
+            "Communication is essential. Climbers must share information, understand instructions and pay attention to the conditions around them.",
+
+            "Experienced guides help teams make informed decisions. Their knowledge and leadership can help climbers face difficult situations with confidence.",
+
+            "At the end of the journey, the greatest achievement is not reaching the summit alone. It is reaching it together and bringing everyone home safely."
+        ]
+    }
+
+};
+
+
+/* OPEN STORY */
+
+document.addEventListener("click", function (event) {
+
+    const storyButton = event.target.closest(".story-open-btn");
+
+    if (storyButton) {
+
+        const story = storyData[storyButton.dataset.story];
+
+        if (!story) return;
+
+        const modal = document.getElementById("storyModal");
+
+        if (!modal) return;
+
+        document.getElementById("modalCategory").textContent =
+            story.category;
+
+        document.getElementById("modalTitle").textContent =
+            story.title;
+
+        document.getElementById("modalImage").innerHTML =
+            `<img class="modal-story-image"
+            src="${story.image}" alt="${story.title}">`;
+
+        document.getElementById("modalText").innerHTML =
+            story.paragraphs.map(paragraph =>
+                `<p>${paragraph}</p>`
+            ).join("");
+
+        modal.hidden = false;
+
+        document.body.style.overflow = "hidden";
+    }
+
+});
+
+
+/* CLOSE STORY */
+
+document.addEventListener("click", function (event) {
+
+    const modal = document.getElementById("storyModal");
+
+    if (!modal) return;
+
+    if (
+        event.target.id === "storyClose" ||
+        event.target.id === "storyModal"
+    ) {
+
+        modal.hidden = true;
+
+        document.body.style.overflow = "";
+
+    }
+
+});
+
+
+/* CLOSE WITH ESCAPE KEY */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        const modal = document.getElementById("storyModal");
+
+        if (modal && !modal.hidden) {
+
+            modal.hidden = true;
+
+            document.body.style.overflow = "";
+
+        }
+
+    }
+
+});
+
 
 
 // ==============================
