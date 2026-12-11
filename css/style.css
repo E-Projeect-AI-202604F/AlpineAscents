@@ -3602,3 +3602,260 @@ body {
 
 /* RESPONSIVE */
 @media (max-width: 600px) {}
+
+/* =====================================
+   GLOBAL RESPONSIVE OVERRIDES
+===================================== */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+#navbar,
+#home,
+#history,
+#types,
+#techniques,
+#shelter,
+#hazards,
+#records,
+#clubs,
+#stories,
+#gallery,
+#latest,
+#guidelines,
+#footer {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+#home .hero-section {
+    background-position: center;
+}
+
+.technique-shell,
+.shelter-shell,
+.hazards-shell {
+    width: 100%;
+}
+
+@media (max-width: 991px) {
+    #navbar {
+        padding: 14px;
+    }
+
+    #home .hero-section {
+        min-height: 720px;
+        padding: 110px 24px 45px;
+    }
+
+    #home .container,
+    .Home-Content {
+        width: 100%;
+        margin: 0;
+        transform: none;
+    }
+
+    .Home-Content h1 {
+        width: 100%;
+        transform: none;
+    }
+
+    .Home-Content p,
+    .Home-Content .explore-button,
+    .Home-Content .discover-button {
+        transform: none;
+    }
+
+    .Home-Content p {
+        margin-top: 24px;
+    }
+
+    .Home-Content .buttons {
+        margin-top: 24px;
+    }
+
+    #home .next-section {
+        width: 100%;
+        min-height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 70px 24px;
+        gap: 28px;
+    }
+
+    .next-section-content,
+    .next-section-imgdiv {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+    }
+
+    .next-section-content h4,
+    .next-section-content h2,
+    .next-section-content p {
+        width: 100%;
+        transform: none;
+    }
+
+    .next-section-imgdiv img {
+        width: 100%;
+    }
+
+    .records-section {
+        padding: 75px 24px;
+    }
+
+    .records-container {
+        gap: 40px;
+    }
+
+    .clubs-section,
+    .stories-section,
+    .gallery-section {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 575px) {
+    #navbar {
+        padding: 8px;
+    }
+
+    .navbar-header {
+        width: 100%;
+    }
+
+    #home .hero-section {
+        min-height: 620px;
+        padding: 92px 18px 38px;
+    }
+
+    .Home-Content h4 {
+        margin-bottom: 18px;
+    }
+
+    .Home-Content .custom-display {
+        font-size: clamp(42px, 14vw, 62px);
+    }
+
+    .Home-Content p {
+        max-width: 100%;
+        font-size: 17px;
+    }
+
+    .Home-Content .buttons {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    #home .next-section {
+        grid-template-columns: 1fr;
+        padding: 55px 18px;
+    }
+
+    .next-section-content h2 {
+        font-size: 42px;
+    }
+
+    .next-section-imgdiv {
+        margin-top: 8px;
+    }
+
+    #techniques,
+    #shelter,
+    #hazards {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .technique-heading,
+    .shelter-heading,
+    .hazards-heading {
+        width: 100%;
+    }
+
+    .technique-heading h2,
+    .shelter-heading h2,
+    .hazards-heading h2 {
+        overflow-wrap: anywhere;
+    }
+
+    .records-section {
+        padding: 60px 18px;
+    }
+
+    .records-left h1 {
+        margin-top: 24px;
+    }
+
+    .records-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clubs-section,
+    .stories-section,
+    .gallery-section {
+        padding: 70px 18px;
+    }
+
+    .clubs-heading h1,
+    .stories-heading h1,
+    .gallery-heading h1 {
+        letter-spacing: -1.5px;
+        overflow-wrap: anywhere;
+    }
+
+    .club-item {
+        padding-right: 30px;
+    }
+
+    .clubs-map {
+        height: 320px;
+    }
+
+    .story-modal {
+        padding: 12px;
+    }
+
+    .gallery-grid {
+        width: 100%;
+    }
+
+    #latest {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    #latest .latest-container {
+        width: 100%;
+    }
+
+    .main-footer {
+        overflow: hidden;
+    }
+
+    .footer-box,
+    .footer-bottom {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
