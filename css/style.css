@@ -1,4 +1,3 @@
-\\
 /* ==============================
    GENERAL SETTINGS
 ================================= */
@@ -958,6 +957,24 @@ body {
         padding: 74px 20px 64px;
     }
 
+    .technique-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .technique-intro {
+        max-width: 520px;
+    }
+
+    .technique-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .technique-feature-art {
+        min-height: 280px;
+    }
+
     .technique-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1471,8 +1488,22 @@ body {
         padding: 74px 20px 64px;
     }
 
+    .shelter-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .shelter-intro {
+        max-width: 520px;
+    }
+
     .shelter-feature {
-        grid-template-columns: 1fr 0.82fr;
+        grid-template-columns: 1fr;
+    }
+
+    .shelter-feature-art {
+        min-height: 280px;
     }
 
     .shelter-grid {
@@ -1899,6 +1930,18 @@ body {
         height: 180px;
     }
 
+    .hazards-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 32px;
+    }
+
+    .hazards-intro {
+        max-width: 520px;
+        margin: 0;
+    }
+
     .hazards-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -2101,9 +2144,41 @@ body {
     background: rgba(57,132,166,.28);
 }
 
+@media (max-width: 991px) {
+    #hazards {
+        min-height: auto;
+        padding: 75px 20px;
+    }
+
+    #hazards::before {
+        inset: 0;
+        width: auto;
+        height: auto;
+        opacity: 0.48;
+        clip-path: none;
+    }
+
+    #hazards .hazards-heading h2 {
+        font-size: clamp(52px, 9vw, 72px);
+    }
+}
+
 @media (max-width: 575px) {
     #hazards {
+        min-height: auto;
         padding: 58px 14px;
+    }
+
+    #hazards::before {
+        inset: 0;
+        width: auto;
+        height: auto;
+        opacity: 0.38;
+        clip-path: none;
+    }
+
+    #hazards::after {
+        display: none;
     }
 
     #hazards .hazards-heading h2 {

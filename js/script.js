@@ -8,9 +8,6 @@ const sections = [
     "home",
     "history",
     "types",
-    "techniques",
-    "shelter",
-    "hazards",
     "records",
     "clubs",
     "stories",
@@ -40,7 +37,7 @@ if (navigation && navigation.type === "reload") {
 
 Promise.all(
     sections.map(section => {
-        return fetch(`sections/${section}.html?v=20261211-techniques`, {
+        return fetch(`sections/${section}.html?v=20261212-hazards`, {
             cache: "no-store"
         })
             .then(response => {
