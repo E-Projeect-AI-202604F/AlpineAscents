@@ -3186,9 +3186,6 @@ body {
     margin: 0 auto;
 }
 
-
-/* TOP AREA */
-
 #latest .latest-top {
     display: flex;
     justify-content: space-between;
@@ -3233,9 +3230,6 @@ body {
     color: #73808a;
     margin-bottom: 5px;
 }
-
-
-/* CARDS */
 
 #latest .latest-cards {
     display: grid;
@@ -3288,17 +3282,11 @@ body {
     color: #172b38;
 }
 
-
-/* BOTTOM NOTE */
-
 #latest .latest-note {
     font-size: 10px;
     color: #89949c;
     margin-top: 19px;
 }
-
-
-/* TABLET */
 
 @media (max-width: 991px) {
 
@@ -3327,9 +3315,6 @@ body {
     }
 
 }
-
-
-/* MOBILE */
 
 @media (max-width: 600px) {
 
@@ -3379,8 +3364,6 @@ body {
     }
 
 }
-
-
 /* GUIDELINES */
 #guidelines {
     background: #ffffff;
