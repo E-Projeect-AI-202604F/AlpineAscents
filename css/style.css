@@ -35,10 +35,6 @@ body {
     z-index: 1000;
 }
 
-/* ==============================
-   NAVBAR HEADER
-================================= */
-
 .navbar-header {
     width: 100%;
     min-height: 100px;
@@ -55,8 +51,6 @@ body {
     transition: 0.3s ease;
     position: relative;
 }
-
-/* LOGO */
 
 .logo {
     flex-shrink: 0;
@@ -76,8 +70,6 @@ body {
     text-decoration: none;
 }
 
-/* NAVIGATION */
-
 .site-nav {
     padding: 0;
     flex: 1;
@@ -90,8 +82,6 @@ body {
     gap: 18px;
 }
 
-/* NAVIGATION LINKS */
-
 .site-nav .nav-link {
     text-decoration: none;
     color: #000000;
@@ -102,13 +92,9 @@ body {
     white-space: nowrap;
 }
 
-/* HOVER COLOR */
-
 .site-nav .nav-link:hover {
     color: #65c7ff;
 }
-
-/* UNDERLINE */
 
 .site-nav .nav-link::after {
     content: "";
@@ -121,28 +107,18 @@ body {
     transition: 0.3s ease;
 }
 
-/* HOVER UNDERLINE */
-
 .site-nav .nav-link:hover::after {
     width: 100%;
 }
-
-/* ACTIVE LINK COLOR */
 
 .site-nav .nav-link.active {
     color: #65c7ff !important;
 }
 
-/* ACTIVE LINK UNDERLINE */
-
 .site-nav .nav-link.active::after {
     width: 100%;
     background: #65c7ff;
 }
-
-/* ==============================
-   HAMBURGER BUTTON
-================================= */
 
 .site-nav .navbar-toggler {
     border: 1px solid rgba(0, 0, 0, 0.25);
@@ -153,10 +129,6 @@ body {
 .site-nav .navbar-toggler:focus {
     box-shadow: none;
 }
-
-/* ==============================
-   VISITOR COUNTER
-================================= */
 
 .visitor-counter {
     display: flex;
@@ -205,21 +177,15 @@ body {
 
 @media (max-width: 1199px) {
 
-    /* HEADER LAYOUT */
-
     .navbar-header {
         min-height: 75px;
         padding: 15px 20px;
     }
 
-    /* NAVIGATION POSITION */
-
     .site-nav {
         flex: 0 0 auto;
         margin-left: auto;
     }
-
-    /* DROPDOWN MENU */
 
     .site-nav .navbar-collapse {
         position: absolute;
@@ -237,15 +203,11 @@ body {
         overflow-y: auto;
     }
 
-    /* VERTICAL NAVIGATION */
-
     .site-nav .navbar-nav {
         flex-direction: column;
         align-items: stretch;
         gap: 5px;
     }
-
-    /* MOBILE LINKS */
 
     .site-nav .nav-link {
         display: block;
@@ -253,24 +215,15 @@ body {
         font-size: 14px;
     }
 
-    /* UNDERLINE POSITION */
-
     .site-nav .nav-link::after {
         left: 12px;
         bottom: 5px;
     }
 
-    /* VISITOR COUNTER HIDDEN */
-
     .visitor-counter {
         display: none;
     }
 }
-
-/* ==============================
-   SMALL MOBILE
-   BELOW 576px
-================================= */
 
 @media (max-width: 575px) {
 
