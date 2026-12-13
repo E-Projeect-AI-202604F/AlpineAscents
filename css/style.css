@@ -2277,9 +2277,6 @@ body {
     letter-spacing: 2px;
 }
 
-
-/* BOTTOM TWO RECORDS */
-
 .records-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2290,9 +2287,6 @@ body {
 .records-grid .record-item {
     padding-top: 20px;
 }
-
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
 
