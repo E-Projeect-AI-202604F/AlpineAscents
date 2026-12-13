@@ -2322,11 +2322,6 @@ body {
 }
 
 
-/* CLUBS */
-
-
-
-
 /* =====================================
    CLUBS SECTION
 ===================================== */
@@ -2337,9 +2332,6 @@ body {
     color: #102331;
 }
 
-
-/* INTRO SECTION */
-
 .clubs-intro {
     display: grid;
     grid-template-columns: 1.4fr 0.8fr;
@@ -2347,7 +2339,6 @@ body {
     gap: 60px;
     margin-bottom: 95px;
 }
-
 
 .clubs-eyebrow {
     display: block;
@@ -2376,7 +2367,6 @@ body {
     color: #278ba8;
 }
 
-
 .clubs-description {
     max-width: 350px;
     font-size: 14px;
@@ -2385,11 +2375,6 @@ body {
     margin: 0 0 5px auto;
 }
 
-
-/* =====================================
-   MAIN CONTENT
-===================================== */
-
 .clubs-content {
     display: grid;
     grid-template-columns: 1.05fr 1fr;
@@ -2397,15 +2382,9 @@ body {
     align-items: start;
 }
 
-
-/* =====================================
-   CLUB LIST
-===================================== */
-
 .clubs-list {
     width: 100%;
 }
-
 
 .club-item {
     position: relative;
@@ -2413,11 +2392,9 @@ body {
     border: none;
 }
 
-
 .club-item:last-child {
     border: none;
 }
-
 
 .club-country {
     display: block;
@@ -2428,14 +2405,12 @@ body {
     margin-bottom: 15px;
 }
 
-
 .club-item h2 {
     font-size: 21px;
     font-weight: 600;
     color: #102331;
     margin: 0 0 12px;
 }
-
 
 .club-item p {
     max-width: 460px;
@@ -2444,7 +2419,6 @@ body {
     line-height: 1.8;
     margin: 0 0 22px;
 }
-
 
 .club-item a,
 .club-link-text {
@@ -2456,20 +2430,13 @@ body {
     transition: color 0.3s ease;
 }
 
-
 .club-item a:hover {
     color: #102331;
 }
 
-
-/* =====================================
-   CLUB VISIT ARROW & TOGGLE
-===================================== */
-
 .club-visit {
     margin: 0;
 }
-
 
 .club-visit summary {
     position: absolute;
@@ -2491,9 +2458,6 @@ body {
     justify-content: center;
 }
 
-
-/* REMOVE DEFAULT BROWSER ARROW */
-
 .club-visit summary::-webkit-details-marker {
     display: none;
 }
@@ -2501,9 +2465,6 @@ body {
 .club-visit summary::marker {
     content: "";
 }
-
-
-/* DOWN ARROW */
 
 .club-visit summary::after {
     content: "⌄";
@@ -2513,24 +2474,13 @@ body {
     line-height: 1;
 }
 
-
-/* UP ARROW */
-
 .club-visit[open] summary::after {
     content: "⌃";
 }
 
-
-/* ARROW HOVER */
-
 .club-visit summary:hover {
     background-color: #eaf5f8;
 }
-
-
-/* =====================================
-   SMOOTH LINK ANIMATION
-===================================== */
 
 .club-visit a {
     display: block;
@@ -2551,7 +2501,6 @@ body {
 
     overflow: hidden;
 }
-
 
 .club-visit[open] a {
     animation: clubLinkReveal 0.4s ease both;
@@ -2574,24 +2523,15 @@ body {
 
 }
 
-
 .club-visit a:hover {
     color: #102331;
 }
-
-
-/* =====================================
-   LOCATION MAP - LEAFLET
-===================================== */
 
 .clubs-map-wrapper {
     width: 100%;
     border: none;
     padding: 11px;
 }
-
-
-/* MAP CONTAINER */
 
 .clubs-map {
     width: 100%;
@@ -2601,9 +2541,6 @@ body {
     z-index: 1;
 }
 
-
-/* MAP CAPTION */
-
 .map-caption {
     display: block;
     margin-top: 15px;
@@ -2612,20 +2549,12 @@ body {
     color: #607e89;
 }
 
-
-/* MAP DESCRIPTION */
-
 .map-description {
     font-size: 10px;
     line-height: 1.7;
     color: #849098;
     margin: 10px 0 5px;
 }
-
-
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
 
 @media (max-width: 900px) {
 
@@ -2658,7 +2587,6 @@ body {
 
 }
 
-
 @media (max-width: 576px) {
 
     .clubs-section {
@@ -2687,9 +2615,6 @@ body {
     }
 
 }
-
-
-
 
 /* ==============================
    STORIES SECTION
