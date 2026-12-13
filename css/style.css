@@ -3008,12 +3008,7 @@ body {
     margin-top: 70px;
     min-height: 330px;
     padding: 65px 7%;
-    background: linear-gradient(
-        110deg,
-        #17232d 0%,
-        #59636c 55%,
-        #aeb2b5 100%
-    );
+    background: linear-gradient( 110deg, #192d3d 0%, #3a4b5a 55%, #7f94a5 100%);
 
     display: flex;
     justify-content: space-between;
