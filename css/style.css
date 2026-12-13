@@ -3323,8 +3323,6 @@ body {
     color: #000000;
 }
 
-/* FOOTER */
-
 /* ==============================
    FOOTER SECTION
 ================================= */
@@ -3336,15 +3334,9 @@ body {
     padding: 60px 0 20px;
 }
 
-
-/* FOOTER BOX */
-
 .footer-box {
     margin-bottom: 30px;
 }
-
-
-/* FOOTER HEADINGS */
 
 .footer-box h3 {
     font-size: 24px;
@@ -3360,18 +3352,12 @@ body {
     color: #ffffff;
 }
 
-
-/* FOOTER PARAGRAPH */
-
 .footer-box p {
     font-size: 14px;
     line-height: 1.8;
     color: #c5d0da;
     max-width: 350px;
 }
-
-
-/* FOOTER LINKS */
 
 .footer-links {
     list-style: none;
@@ -3390,18 +3376,10 @@ body {
     transition: 0.3s ease;
 }
 
-
-/* LINK HOVER */
-
 .footer-links li a:hover {
     color: #65c7ff;
     padding-left: 5px;
 }
-
-
-/* ==============================
-   FOOTER BOTTOM
-================================= */
 
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -3433,11 +3411,6 @@ body {
     color: #ffffff;
 }
 
-
-/* ==============================
-   TABLET RESPONSIVE
-================================= */
-
 @media (max-width: 991px) {
 
     .main-footer {
@@ -3449,11 +3422,6 @@ body {
     }
 
 }
-
-
-/* ==============================
-   MOBILE RESPONSIVE
-================================= */
 
 @media (max-width: 576px) {
 
@@ -3481,7 +3449,6 @@ body {
 
 }
 
-/* RESPONSIVE */
 @media (max-width: 600px) {}
 
 /* =====================================
