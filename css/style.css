@@ -981,14 +981,13 @@ body {
     position: relative;
     overflow: hidden;
     align-items: stretch;
-    background:
-        radial-gradient(circle at 88% 7%, rgba(128, 188, 216, 0.19), transparent 290px),
-        linear-gradient(135deg, #f8fcfe 0%, #edf6fa 52%, #e5f1f7 100%);
+    background: #f7fafb;
     color: #12324a;
 }
 
 #techniques::before {
     content: "";
+    display: none;
     position: absolute;
     width: 410px;
     height: 410px;
@@ -1073,9 +1072,9 @@ body {
     overflow: hidden;
     margin-bottom: 38px;
     border: 1px solid rgba(74, 139, 171, 0.16);
-    border-radius: 26px;
-    background: rgba(255, 255, 255, 0.82);
-    box-shadow: 0 18px 48px rgba(46, 105, 137, 0.08);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(46, 105, 137, 0.06);
 }
 
 .technique-feature-copy {
@@ -1224,12 +1223,14 @@ body {
     min-height: 310px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     padding: 22px 21px 20px;
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(67, 133, 166, 0.15);
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
     box-shadow: 0 14px 35px rgba(46, 105, 137, 0.06);
     transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
@@ -1241,6 +1242,7 @@ body {
 }
 
 .technique-card-top {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1308,12 +1310,12 @@ body {
 
 .technique-card-featured {
     border-color: rgba(68, 139, 171, 0.22);
-    background: linear-gradient(145deg, #dcedf5, #c8e1ed);
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
 }
 
 .technique-card-featured .technique-icon {
-    border-color: rgba(255, 255, 255, 0.75);
-    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(67, 133, 166, 0.19);
+    background: #edf6fa;
 }
 
 .technique-safety {
@@ -1501,15 +1503,14 @@ body {
     position: relative;
     overflow: hidden;
     align-items: stretch;
-    background:
-        radial-gradient(circle at 12% 18%, rgba(128, 188, 216, 0.20), transparent 320px),
-        linear-gradient(135deg, #f8fcfe 0%, #edf6fa 54%, #e5f1f7 100%);
+    background: #f7fafb;
     color: #12324a;
 }
 
 #shelter::before,
 #shelter::after {
     content: "";
+    display: none;
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
@@ -1603,9 +1604,9 @@ body {
     overflow: hidden;
     margin-bottom: 38px;
     border: 1px solid rgba(74, 139, 171, 0.16);
-    border-radius: 26px;
-    background: rgba(255, 255, 255, 0.82);
-    box-shadow: 0 18px 48px rgba(46, 105, 137, 0.08);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(46, 105, 137, 0.06);
 }
 
 .shelter-feature-copy {
@@ -1734,10 +1735,12 @@ body {
     min-height: 320px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     padding: 22px 21px 20px;
     border: 1px solid rgba(67, 133, 166, 0.15);
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.90);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
     box-shadow: 0 14px 35px rgba(46, 105, 137, 0.06);
     transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
@@ -1750,10 +1753,11 @@ body {
 
 .shelter-card-featured {
     border-color: rgba(68, 139, 171, 0.22);
-    background: linear-gradient(145deg, #dcedf5, #c8e1ed);
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
 }
 
 .shelter-card-top {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1790,8 +1794,8 @@ body {
 }
 
 .shelter-card-featured .shelter-icon {
-    border-color: rgba(255, 255, 255, 0.75);
-    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(67, 133, 166, 0.15);
+    background: rgba(228, 242, 248, 0.72);
 }
 
 .shelter-icon svg {
@@ -1817,6 +1821,7 @@ body {
 .shelter-meta {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 6px;
     margin-top: auto;
     padding-top: 16px;
@@ -2019,6 +2024,7 @@ body {
 }
 
 #hazards::before {
+    display: none;
     content: "";
     position: absolute;
     width: 31%;
@@ -2033,6 +2039,7 @@ body {
 }
 
 #hazards::after {
+    display: none;
     content: "";
     position: absolute;
     width: 230px;
@@ -2144,12 +2151,16 @@ body {
 
 .hazard-card {
     min-height: 366px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     padding: 28px;
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(57, 132, 166, 0.13);
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.92);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
     color: #102b40;
     box-shadow: 0 18px 42px rgba(49, 108, 138, 0.07);
     backdrop-filter: blur(10px);
@@ -2180,16 +2191,17 @@ body {
 }
 
 .hazard-card-featured {
-    background: linear-gradient(145deg, #69a6c4 0%, #3d86a8 100%);
-    color: #09213d;
-    box-shadow: 0 22px 48px rgba(47, 118, 153, 0.22);
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
+    color: #102b40;
+    box-shadow: 0 18px 42px rgba(49, 108, 138, 0.07);
 }
 
 .hazard-card-featured:hover {
-    background: linear-gradient(145deg, #78b1cd 0%, #4b93b4 100%);
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
 }
 
 .hazard-card-top {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2203,7 +2215,7 @@ body {
 }
 
 .hazard-card-featured .hazard-number {
-    color: rgba(255, 255, 255, 0.72);
+    color: #3984a6;
 }
 
 .hazard-level {
@@ -2219,8 +2231,8 @@ body {
 }
 
 .hazard-card-featured .hazard-level {
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #ffffff;
+    border-color: rgba(57, 132, 166, 0.22);
+    color: #3984a6;
 }
 
 .hazard-icon {
@@ -2241,9 +2253,9 @@ body {
 }
 
 .hazard-card-featured .hazard-icon {
-    border-color: rgba(255, 255, 255, 0.32);
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(57, 132, 166, 0.22);
+    color: #3984a6;
+    background: rgba(57, 132, 166, 0.07);
 }
 
 .hazard-card h3 {
@@ -2255,7 +2267,7 @@ body {
 }
 
 .hazard-card-featured h3 {
-    color: #ffffff;
+    color: #102b40;
 }
 
 .hazard-card p {
@@ -2267,12 +2279,13 @@ body {
 }
 
 .hazard-card-featured p {
-    color: rgba(255, 255, 255, 0.78);
+    color: #607b8d;
 }
 
 .hazard-meta {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 6px;
     margin-top: 20px;
 }
@@ -2289,9 +2302,9 @@ body {
 }
 
 .hazard-card-featured .hazard-meta span {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    border-color: rgba(57, 132, 166, 0.12);
+    background: rgba(57, 132, 166, 0.07);
+    color: #4d7185;
 }
 
 .hazards-footer {
@@ -2410,13 +2423,12 @@ body {
 #hazards {
     min-height: 820px;
     padding: 90px 24px 70px;
-    background:
-        radial-gradient(circle at 88% 8%, rgba(112, 177, 215, 0.16), transparent 260px),
-        linear-gradient(135deg, #ffffff 0%, #f6fafc 68%, #edf6f9 100%) !important;
+    background: #f7fafb !important;
     color: #102b40 !important;
 }
 
 #hazards::before {
+    display: none;
     inset: 0;
     width: auto;
     height: auto;
@@ -2431,6 +2443,7 @@ body {
 }
 
 #hazards::after {
+    display: none;
     width: 260px;
     height: 260px;
     right: 5%;
@@ -2477,15 +2490,15 @@ body {
 #hazards .hazard-card {
     min-height: 370px;
     border: 1px solid rgba(57, 132, 166, 0.14);
-    background: rgba(255, 255, 255, 0.94);
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
     color: #102b40;
     box-shadow: 0 18px 42px rgba(49, 108, 138, 0.10);
     backdrop-filter: blur(16px);
 }
 
 #hazards .hazard-card-featured {
-    background: linear-gradient(145deg, #69a6c4 0%, #3d86a8 100%);
-    color: #09213d;
+    background: linear-gradient(145deg, #edf7fb, #d8ebf4);
+    color: #102b40;
 }
 
 #hazards .hazard-card h3 {
@@ -2493,7 +2506,7 @@ body {
 }
 
 #hazards .hazard-card-featured h3 {
-    color: #ffffff;
+    color: #102b40;
 }
 
 #hazards .hazard-card p {
@@ -2501,7 +2514,7 @@ body {
 }
 
 #hazards .hazard-card-featured p {
-    color: rgba(255, 255, 255, 0.78);
+    color: #607b8d;
 }
 
 #hazards .hazard-number {
@@ -2509,7 +2522,7 @@ body {
 }
 
 #hazards .hazard-card-featured .hazard-number {
-    color: rgba(255, 255, 255, 0.72);
+    color: #3984a6;
 }
 
 #hazards .hazard-level {
@@ -2518,8 +2531,8 @@ body {
 }
 
 #hazards .hazard-card-featured .hazard-level {
-    border-color: rgba(255, 255, 255, 0.30);
-    color: #ffffff;
+    border-color: rgba(57, 132, 166, 0.22);
+    color: #3984a6;
 }
 
 #hazards .hazard-icon {
@@ -2529,9 +2542,9 @@ body {
 }
 
 #hazards .hazard-card-featured .hazard-icon {
-    border-color: rgba(255, 255, 255, 0.32);
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(57, 132, 166, 0.22);
+    color: #3984a6;
+    background: rgba(57, 132, 166, 0.07);
 }
 
 #hazards .hazard-meta span {
@@ -2541,9 +2554,9 @@ body {
 }
 
 #hazards .hazard-card-featured .hazard-meta span {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    border-color: rgba(57, 132, 166, 0.12);
+    background: rgba(57, 132, 166, 0.07);
+    color: #4d7185;
 }
 
 #hazards .hazards-footer {
