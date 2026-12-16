@@ -974,6 +974,7 @@ body {
     }
 }
 
+
 /* TECHNIQUES */
 #techniques {
     min-height: auto;
@@ -1051,7 +1052,7 @@ body {
 
 .technique-heading h2 em {
     color: #68a4c1;
-    font-family: Georgia, serif;
+    font-family: Arial, sans-serif;
     font-weight: 400;
 }
 
@@ -1101,7 +1102,7 @@ body {
 
 .technique-feature-copy h3 em {
     color: #5d9bb8;
-    font-family: Georgia, serif;
+    font-family: Arial, sans-serif;
     font-weight: 400;
 }
 
@@ -1495,6 +1496,7 @@ body {
         transform: none;
     }
 }
+
 
 /* SHELTERING */
 #shelter {
