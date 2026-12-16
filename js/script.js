@@ -1,3 +1,4 @@
+
 const sections = [
     "navbar",
     "home",
@@ -13,18 +14,35 @@ const sections = [
 ];
 
 // ==============================
-// REFRESH: SCROLL TO TOP
+// REFRESH: SCROLL TO HOME
 // ==============================
 
 const navigation = performance.getEntriesByType("navigation")[0];
 
-if (navigation && navigation.type === "reload") {
+const isReload = navigation && navigation.type === "reload";
+
+if (isReload) {
+
+    // Disable browser scroll restoration
     history.scrollRestoration = "manual";
 
-    if (!window.location.hash) {
-        window.scrollTo(0, 0);
+    // Remove previous section hash on reload
+    if (window.location.hash) {
+        history.replaceState(
+            null,
+            "",
+            window.location.pathname + window.location.search
+        );
     }
+
+    // Set initial scroll position to top
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
 }
+
 
 // ==============================
 // LOAD WEBSITE SECTIONS
@@ -58,7 +76,12 @@ Promise.all(
     })
 ).then(() => {
 
-    if (window.location.hash) {
+    // ==============================
+    // HANDLE SECTION HASH
+    // ==============================
+
+    if (!isReload && window.location.hash) {
+
         const targetSection = document.getElementById(
             window.location.hash.slice(1)
         );
@@ -69,13 +92,16 @@ Promise.all(
                 block: "start"
             });
         }
+
     }
+
 
     // ==============================
     // CLUBS LOCATION MAP
     // ==============================
 
     initClubsMap();
+
 
     // ==============================
     // NAVBAR FUNCTIONALITY
@@ -89,12 +115,14 @@ Promise.all(
 
     const navbar = document.querySelector("#navbar .navbar-header");
 
+
     // ==============================
     // CONTENT SECTIONS
     // ==============================
 
     const contentSections = Array.from(navLinks)
         .map(link => {
+
             const sectionId = link.getAttribute("href").substring(1);
 
             const sectionElement = document.getElementById(sectionId);
@@ -107,8 +135,10 @@ Promise.all(
                 link: link,
                 section: sectionElement
             };
+
         })
         .filter(item => item !== null);
+
 
     // ==============================
     // SET ACTIVE LINK
@@ -123,7 +153,9 @@ Promise.all(
         if (activeLink) {
             activeLink.classList.add("active");
         }
+
     }
+
 
     // ==============================
     // NAVBAR CLICK FUNCTIONALITY
@@ -147,6 +179,7 @@ Promise.all(
         });
 
     });
+
 
     // ==============================
     // SCROLL SPY FUNCTIONALITY
@@ -177,6 +210,7 @@ Promise.all(
 
     }
 
+
     // ==============================
     // SCROLL EVENT
     // ==============================
@@ -185,11 +219,13 @@ Promise.all(
         passive: true
     });
 
+
     // ==============================
     // RESIZE EVENT
     // ==============================
 
     window.addEventListener("resize", updateActiveLink);
+
 
     // ==============================
     // INITIAL ACTIVE LINK
@@ -197,17 +233,28 @@ Promise.all(
 
     updateActiveLink();
 
+
     // ==============================
     // REFRESH POSITION FIX
     // ==============================
 
-    if (navigation && navigation.type === "reload" && !window.location.hash) {
+    if (isReload) {
 
-        window.scrollTo(0, 0);
+        // Smoothly return to homepage
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
-        setActiveLink(navLinks[0]);
+        // Set Home as active navigation link
+        const homeLink = document.querySelector(
+            '#navbar .navbar-nav .nav-link[href="#home"]'
+        );
+
+        setActiveLink(homeLink);
 
     }
+
 
 });
 
