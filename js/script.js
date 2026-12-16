@@ -530,6 +530,128 @@ document.addEventListener("keydown", function (event) {
 // ==============================
 
 
+// Store the previous scroll position
+let galleryScrollPosition = 0;
+
+// Store the currently opened lightbox
+let activeGalleryLightbox = null;
+
+
+// OPEN GALLERY IMAGE
+function openGalleryLightbox(lightbox) {
+
+    // Save current page position
+    galleryScrollPosition = window.scrollY;
+
+    // Save the opened lightbox
+    activeGalleryLightbox = lightbox;
+
+    // Stop background page scrolling
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${galleryScrollPosition}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+
+    // Show the selected image
+    lightbox.style.display = "flex";
+}
+
+
+// CLOSE GALLERY IMAGE
+function closeGalleryLightbox() {
+
+    // Check if a lightbox is open
+    if (!activeGalleryLightbox) {
+        return;
+    }
+
+    // Hide the image
+    activeGalleryLightbox.style.display = "none";
+
+    // Clear the active lightbox
+    activeGalleryLightbox = null;
+
+    // Unlock background scrolling
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+
+    // Return to the previous scroll position
+    window.scrollTo({
+        top: galleryScrollPosition,
+        behavior: "instant"
+    });
+
+}
+
+
+// HANDLE GALLERY CLICKS
+document.addEventListener("click", function(event) {
+
+    // Check if a gallery image was clicked
+    const galleryLink = event.target.closest(".gallery-item");
+
+    if (galleryLink) {
+
+        // Get the image lightbox ID
+        const imageID = galleryLink.getAttribute("href");
+
+        // Find the matching lightbox
+        const lightbox = document.getElementById(imageID.substring(1));
+
+        // Check if the lightbox exists
+        if (lightbox && lightbox.classList.contains("gallery-lightbox")) {
+
+            // Stop the browser from changing the URL hash
+            event.preventDefault();
+
+            // Open the image
+            openGalleryLightbox(lightbox);
+        }
+
+        return;
+    }
+
+
+    // Check if a lightbox is currently open
+    if (activeGalleryLightbox) {
+
+        // Close button clicked
+        if (event.target.closest(".lightbox-close")) {
+
+            event.preventDefault();
+            closeGalleryLightbox();
+
+        }
+
+        // Dark background clicked
+        else if (event.target === activeGalleryLightbox) {
+
+            event.preventDefault();
+            closeGalleryLightbox();
+
+        }
+
+    }
+
+});
+
+
+// CLOSE LIGHTBOX WITH ESCAPE KEY
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeGalleryLightbox();
+
+    }
+
+});
+
+
 // ==============================
 // LATEST DEVELOPMENTS FUNCTIONALITY
 // ==============================
